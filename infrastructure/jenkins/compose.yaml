@@ -1,0 +1,23 @@
+services:
+  jenkins-controller:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: jenkins-controller
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      - jenkins_home:/var/jenkins_home
+
+    networks:
+      - jenkins-network
+
+volumes:
+  jenkins_home:
+    name: jenkins_home
+
+networks:
+  jenkins-network:
+    name: jenkins-network
+    driver: bridge
