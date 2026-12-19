@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps CI/CD Project</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 850px;
+            max-width: 100%;
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px #0005;
+        }
+
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #0f172a;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            overflow-wrap: anywhere;
+        }
+
+        .label {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .value {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .status {
+            color: #22c55e;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <h1>{{ app_name }}</h1>
+
+        <p class="subtitle">
+            End-to-End CI/CD Pipeline with Jenkins,
+            Docker and Kubernetes
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="label">Application Version</div>
+                <div class="value">{{ version }}</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Application Status</div>
+                <div class="value status">Running</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Server Hostname</div>
+                <div class="value">{{ hostname }}</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Request Time</div>
+                <div class="value">{{ current_time }}</div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            GitHub | Jenkins | Docker | Trivy | Kubernetes
+        </div>
+
+    </main>
+</body>
+</html>
