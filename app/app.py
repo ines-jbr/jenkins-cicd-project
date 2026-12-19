@@ -1,7 +1,8 @@
-from flask import Flask, render_template, jsonify
+import os
 import socket
 from datetime import datetime, timezone
-import os
+
+from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
@@ -15,18 +16,15 @@ def home():
         app_name="DevOps CI/CD Project",
         version=APP_VERSION,
         hostname=socket.gethostname(),
-        current_time=datetime.now(timezone.utc).strftime(
-            "%Y-%m-%d %H:%M:%S UTC"
-        ),
+        current_time=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
     )
+
 
 @app.route("/health")
 def health():
-    return jsonify({
-        "status": "healthy",
-        "version": APP_VERSION,
-        "hostname": socket.gethostname()
-    }), 200
+    return jsonify(
+        {"status": "healthy", "version": APP_VERSION, "hostname": socket.gethostname()}
+    ), 200
 
 
 if __name__ == "__main__":
