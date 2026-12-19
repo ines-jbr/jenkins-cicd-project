@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify
 import socket
 from datetime import datetime, timezone
 import os
@@ -19,6 +19,14 @@ def home():
             "%Y-%m-%d %H:%M:%S UTC"
         ),
     )
+
+@app.route("/health")
+def health():
+    return jsonify({
+        "status": "healthy",
+        "version": APP_VERSION,
+        "hostname": socket.gethostname()
+    }), 200
 
 
 if __name__ == "__main__":
