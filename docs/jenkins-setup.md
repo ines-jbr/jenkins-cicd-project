@@ -127,3 +127,31 @@ the Jenkins controller and the agent.
 
 The default source code checkout is disabled to allow
 explicit checkout management within the pipeline.
+
+## Automated Quality Gates and Reporting
+
+The CI pipeline implements automated code quality checks
+and unit testing.
+
+### Quality Gates
+
+- Ruff linting
+- Ruff formatting validation
+- Pytest unit tests
+- Minimum code coverage: 90%
+
+### Reporting
+
+- JUnit XML: reports/junit.xml
+- Coverage XML: reports/coverage.xml
+- Reports published through Jenkins plugins
+- XML reports archived as build artifacts
+
+### Validation
+
+- Successful pipeline execution
+- Linting failure detection
+- Unit test failure detection
+- Coverage threshold enforcement
+- Report publishing during test failures
+- Pipeline recovery after corrections
