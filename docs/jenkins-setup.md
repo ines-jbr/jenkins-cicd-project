@@ -71,3 +71,41 @@ Never commit the `.env` file containing actual secrets.
 Note: Docker socket access grants powerful host-level
 privileges. This configuration is intended for a trusted
 local development environment.
+
+## Jenkins Agent Validation
+
+The custom Jenkins agent is connected to the controller
+using Jenkins Remoting over WebSocket.
+
+### Agent Configuration
+
+- Node name: cicd-agent
+- Labels: docker linux cicd
+- Executors: 1
+- Controller executors: 0
+- Remote root directory: /home/jenkins/agent
+- Connection method: Inbound agent over WebSocket
+
+### Installed Tools
+
+- Java 21
+- Git 2.47.3
+- Python 3.14.11
+- Docker CLI 29.10.2
+- Trivy 0.77.0
+- kubectl v1.37.0
+
+### Validation Pipeline
+
+The validation pipeline is available at:
+
+infrastructure/jenkins/pipelines/agent-validation.Jenkinsfile
+
+### Validation Results
+
+- Controller-agent communication verified
+- Docker daemon connectivity verified
+- CI/CD tools verified
+- Workspace allocation verified
+- Shell command execution verified
+- Workspace file creation verified
