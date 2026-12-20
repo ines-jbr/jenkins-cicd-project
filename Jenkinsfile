@@ -7,6 +7,11 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
+    environment {
+        IMAGE_NAME = 'inesjbr/jenkins-cicd-app'
+        IMAGE_TAG = "build-${env.BUILD_NUMBER}"
+    }
+
     stages {
         stage('Initialize') {
             steps {
@@ -104,6 +109,26 @@ pipeline {
                         fingerprint: true
                     )
                 }
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                echo 'Building application Docker image'
+
+                sh '''
+                    echo "=== Building Docker Image ==="
+
+                    docker build \
+                        -t "${IMAGE_NAME}:${IMAGE_TAG}" \
+                        .
+
+                    echo "=== Image Information ==="
+
+                    docker image inspect "${IMAGE_NAME}:${IMAGE_TAG}" \
+                        --format 'Image ID: {{.Id}} | Size: {{.Size}} bytes'
+
+                    docker images "${IMAGE_NAME}:${IMAGE_TAG}"
+                '''
             }
         }
     }
