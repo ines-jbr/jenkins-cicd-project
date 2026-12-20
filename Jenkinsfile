@@ -70,6 +70,16 @@ pipeline {
                 '''
             }
         }
+        stage('Unit Tests') {
+            steps {
+                echo 'Running automated unit tests'
+
+                sh '''
+                    echo "=== Pytest Unit Tests ==="
+                    .venv/bin/python -m pytest -v
+                '''
+            }
+        }
     }
 
     post {
