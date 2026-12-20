@@ -131,6 +131,23 @@ pipeline {
                 '''
             }
         }
+        stage('Security Scan') {
+            steps {
+                echo 'Scanning Docker image with Trivy'
+
+                sh '''
+                    echo "=== Docker Image Security Scan ==="
+
+                    trivy image \
+                        --image-src docker \
+                        --scanners vuln \
+                        --severity HIGH,CRITICAL \
+                        --ignore-unfixed \
+                        --exit-code 1 \
+                        "${IMAGE_NAME}:${IMAGE_TAG}"
+                '''
+            }
+        }
     }
 
     post {
