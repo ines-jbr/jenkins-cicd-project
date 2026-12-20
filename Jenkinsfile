@@ -7,6 +7,10 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
+    triggers {
+        pollSCM('* * * * *')
+    }
+
     environment {
         IMAGE_NAME = 'inesjbr/jenkins-cicd-app'
     }
