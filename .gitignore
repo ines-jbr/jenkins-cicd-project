@@ -18,6 +18,9 @@ htmlcov/
 *.key
 kubeconfig
 
+# Allow environment configuration templates
+!.env.example
+
 # IDE
 .vscode/
 .idea/
