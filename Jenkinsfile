@@ -9,7 +9,6 @@ pipeline {
 
     environment {
         IMAGE_NAME = 'inesjbr/jenkins-cicd-app'
-        IMAGE_TAG = "build-${env.BUILD_NUMBER}"
     }
 
     stages {
@@ -31,12 +30,27 @@ pipeline {
 
                 checkout scm
 
+                script {
+                    env.GIT_SHORT_SHA = sh(
+                        script: 'git rev-parse --short=7 HEAD',
+                        returnStdout: true
+                    ).trim()
+
+                    env.IMAGE_TAG = "build-${env.BUILD_NUMBER}-${env.GIT_SHORT_SHA}"
+                }
+
                 sh '''
                     echo "=== Repository Content ==="
                     ls -la
 
                     echo "=== Current Commit ==="
                     git log -1 --oneline
+
+                    echo "=== Image Information ==="
+                    echo "Build Number: ${BUILD_NUMBER}"
+                    echo "Git Commit: ${GIT_SHORT_SHA}"
+                    echo "Image Tag: ${IMAGE_TAG}"
+                    echo "Full Image Name: ${IMAGE_NAME}:${IMAGE_TAG}"
                 '''
             }
         }
