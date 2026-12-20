@@ -83,7 +83,7 @@ pipeline {
                         --cov=app \
                         --cov-report=term-missing \
                         --cov-report=xml:reports/coverage.xml \
-                        --cov-fail-under=90
+                        --cov-fail-under=100
                 '''
             }
             post {
