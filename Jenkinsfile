@@ -172,8 +172,6 @@ pipeline {
                         --ignore-unfixed \
                         --exit-code 1 \
                         "${IMAGE_NAME}:${IMAGE_TAG}"
-                    echo "=== Simulating Security Gate Failure ==="
-                    exit 1
                 '''
             }
             post {
