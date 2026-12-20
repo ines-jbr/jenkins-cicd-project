@@ -206,3 +206,29 @@ Images are published only after passing:
 - Successful image publishing.
 - Publishing blocked when the security stage fails.
 - Pipeline recovery after failure.
+
+## Automatic Pipeline Triggers
+
+The Jenkins pipeline uses SCM polling to automatically
+detect changes in the GitHub repository.
+
+### Configuration
+
+- Trigger: pollSCM('* * * * *')
+- Polling interval: One minute
+- Monitored branch: main
+- Trigger configuration managed through Jenkinsfile
+
+### Validation
+
+- Automatic detection of new Git commits.
+- Pipeline execution without manual intervention.
+- Automatic Docker image tagging and publishing.
+
+### Architecture Decision
+
+SCM polling is used because the Jenkins controller runs
+locally and is not directly accessible from GitHub.
+
+GitHub webhooks are an alternative for environments
+where Jenkins has a secure, reachable webhook endpoint.

@@ -21,8 +21,8 @@ using Jenkins, Docker and Kubernetes.
 
 - [x] Phase 1: Application Development
 - [x] Phase 2: Containerization
-- [ ] Phase 3: Jenkins Setup
-- [ ] Phase 4: Continuous Integration
+- [x] Phase 3: Jenkins Setup
+- [x] Phase 4: Continuous Integration
 - [ ] Phase 5: Continuous Deployment
 - [ ] Phase 6: Validation and Documentation
 
