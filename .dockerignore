@@ -16,6 +16,7 @@ tests/
 htmlcov/
 requirements-dev.txt
 pyproject.toml
+reports/
 
 # Infrastructure
 k8s/

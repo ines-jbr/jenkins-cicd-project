@@ -72,12 +72,38 @@ pipeline {
         }
         stage('Unit Tests') {
             steps {
-                echo 'Running automated unit tests'
+                echo 'Running automated unit tests and measuring coverage'
 
                 sh '''
-                    echo "=== Pytest Unit Tests ==="
-                    .venv/bin/python -m pytest -v
+                    rm -rf reports
+                    mkdir -p reports
+
+                    .venv/bin/python -m pytest -v \
+                        --junitxml=reports/junit.xml \
+                        --cov=app \
+                        --cov-report=term-missing \
+                        --cov-report=xml:reports/coverage.xml \
+                        --cov-fail-under=90
                 '''
+            }
+            post {
+                always {
+                    junit 'reports/junit.xml'
+
+                    recordCoverage(
+                        tools: [
+                            [
+                                parser: 'COBERTURA',
+                                pattern: 'reports/coverage.xml'
+                            ]
+                        ]
+                    )
+
+                    archiveArtifacts(
+                        artifacts: 'reports/*.xml',
+                        fingerprint: true
+                    )
+                }
             }
         }
     }
