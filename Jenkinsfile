@@ -136,7 +136,20 @@ pipeline {
                 echo 'Scanning Docker image with Trivy'
 
                 sh '''
-                    echo "=== Docker Image Security Scan ==="
+                    mkdir -p reports
+                    rm -f reports/trivy.json
+
+                    echo "=== Generate Complete Security Report ==="
+
+                    trivy image \
+                        --image-src docker \
+                        --scanners vuln \
+                        --format json \
+                        --output reports/trivy.json \
+                        --exit-code 0 \
+                        "${IMAGE_NAME}:${IMAGE_TAG}"
+
+                    echo "=== Enforce Security Quality Gate ==="
 
                     trivy image \
                         --image-src docker \
@@ -146,6 +159,15 @@ pipeline {
                         --exit-code 1 \
                         "${IMAGE_NAME}:${IMAGE_TAG}"
                 '''
+            }
+            post {
+                always {
+                    archiveArtifacts(
+                        artifacts: 'reports/trivy.json',
+                        fingerprint: true,
+                        allowEmptyArchive: true
+                    )
+                }
             }
         }
     }
