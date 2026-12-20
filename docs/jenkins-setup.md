@@ -109,3 +109,21 @@ infrastructure/jenkins/pipelines/agent-validation.Jenkinsfile
 - Workspace allocation verified
 - Shell command execution verified
 - Workspace file creation verified
+
+## GitHub Integration
+
+The application pipeline is configured using Pipeline script from SCM.
+
+- Job name: jenkins-cicd-project
+- SCM: Git
+- Repository: https://github.com/ines-jbr/jenkins-cicd-project.git
+- Branch: main
+- Credentials: None (public repository)
+- Script path: Jenkinsfile
+- Lightweight checkout: Enabled
+
+GitHub connectivity was successfully validated from both
+the Jenkins controller and the agent.
+
+The default source code checkout is disabled to allow
+explicit checkout management within the pipeline.
