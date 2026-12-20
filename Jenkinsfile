@@ -13,14 +13,25 @@ pipeline {
                 echo 'Starting CI/CD pipeline'
 
                 sh '''
-                    echo "Execution user:"
                     whoami
-
-                    echo "Agent hostname:"
                     hostname
-
-                    echo "Workspace:"
                     pwd
+                '''
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                echo 'Retrieving source code from GitHub'
+
+                checkout scm
+
+                sh '''
+                    echo "=== Repository Content ==="
+                    ls -la
+
+                    echo "=== Current Commit ==="
+                    git log -1 --oneline
                 '''
             }
         }
