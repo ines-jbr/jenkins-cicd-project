@@ -35,6 +35,28 @@ pipeline {
                 '''
             }
         }
+        stage('Install Dependencies') {
+            steps {
+                echo 'Installing application dependencies'
+
+                sh '''
+                    echo "=== Python Version ==="
+                    python --version
+
+                    echo "=== UV Version ==="
+                    uv --version
+
+                    echo "=== Create Virtual Environment ==="
+                    uv venv --clear --python 3.14 .venv
+
+                    echo "=== Install Dependencies ==="
+                    uv pip install --python .venv/bin/python -r requirements-dev.txt
+
+                    echo "=== Installed Packages ==="
+                    uv pip list --python .venv/bin/python
+                '''
+            }
+        }
     }
 
     post {
