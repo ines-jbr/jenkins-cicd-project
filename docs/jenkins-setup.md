@@ -155,3 +155,14 @@ and unit testing.
 - Coverage threshold enforcement
 - Report publishing during test failures
 - Pipeline recovery after corrections
+
+## Container Security Scanning
+
+Trivy automatically scans every Docker image built by Jenkins.
+
+### Security Policy
+
+- Scan operating system and application dependencies.
+- Block fixable HIGH and CRITICAL vulnerabilities.
+- Report unfixed vulnerabilities for further review.
+- Archive complete vulnerability reports as build artifacts.
