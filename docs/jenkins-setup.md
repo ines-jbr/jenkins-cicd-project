@@ -166,3 +166,43 @@ Trivy automatically scans every Docker image built by Jenkins.
 - Block fixable HIGH and CRITICAL vulnerabilities.
 - Report unfixed vulnerabilities for further review.
 - Archive complete vulnerability reports as build artifacts.
+
+## Docker Hub Authentication and Image Publishing
+
+### Authentication
+
+- Personal access token with Read and Write permissions.
+- Jenkins credential type: Username with password.
+- Credential ID: dockerhub-credentials.
+- Secure authentication using --password-stdin.
+- Temporary Docker configuration and automatic cleanup.
+- No credentials stored in the Git repository.
+
+### Image Tagging Strategy
+
+Images are tagged using the Jenkins build number and
+the Git commit short SHA.
+
+Format: build-<BUILD_NUMBER>-<GIT_SHORT_SHA>
+
+Example: build-35-a3f9c12
+
+Repository: inesjbr/jenkins-cicd-app
+
+### Publishing Policy
+
+Images are published only after passing:
+
+- Ruff linting and formatting checks.
+- Pytest unit tests.
+- Minimum code coverage of 90%.
+- Docker image build.
+- Trivy security gate.
+
+### Validation
+
+- Successful Docker Hub authentication.
+- Automatic image tagging.
+- Successful image publishing.
+- Publishing blocked when the security stage fails.
+- Pipeline recovery after failure.
