@@ -57,6 +57,19 @@ pipeline {
                 '''
             }
         }
+        stage('Code Quality') {
+            steps {
+                echo 'Checking source code quality'
+
+                sh '''
+                    echo "=== Ruff Linting ==="
+                    .venv/bin/ruff check .
+
+                    echo "=== Ruff Formatting ==="
+                    .venv/bin/ruff format --check .
+                '''
+            }
+        }
     }
 
     post {
