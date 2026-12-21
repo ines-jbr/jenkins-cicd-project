@@ -37,3 +37,5 @@ kubeconfig
 
 # Documentation
 README.md
+
+deployment-rendered.yaml

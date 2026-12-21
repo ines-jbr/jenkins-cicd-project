@@ -5,6 +5,7 @@ pipeline {
 
     options {
         skipDefaultCheckout(true)
+        disableConcurrentBuilds()
     }
 
     triggers {
@@ -252,29 +253,40 @@ pipeline {
                 }
             }
         }
-        stage('Kubernetes Access Validation') {
+        stage('Deploy to Kubernetes') {
             steps {
+                echo 'Deploying application to Kubernetes'
+
                 withCredentials([
                     file(
                         credentialsId: 'kubernetes-credentials',
                         variable: 'KUBECONFIG'
                     )
                 ]) {
-                    sh '''
-                        echo "=== Kubernetes Connection ==="
-                        kubectl get pods -n jenkins-cicd
+                   sh '''
+                        set -e
 
-                        echo "=== Deployment Permission ==="
-                        kubectl auth can-i create deployments -n jenkins-cicd
+                        echo "=== Application Image ==="
+                        echo "${IMAGE_NAME}:${IMAGE_TAG}"
 
-                        echo "=== Secret Access Permission ==="
-                        RESULT=$(kubectl auth can-i get secrets -n jenkins-cicd) || true
-                        if [ "$RESULT" = "no" ]; then
-                            echo "Secret access correctly denied"
-                        else
-                            echo "Permission validation failed"
-                            exit 1
-                        fi
+                        echo "=== Prepare Deployment ==="
+                        kubectl set image \
+                            -f k8s/deployment.yaml \
+                            flask="${IMAGE_NAME}:${IMAGE_TAG}" \
+                            --local \
+                            -o yaml > deployment-rendered.yaml
+
+                        echo "=== Apply Deployment ==="
+                        kubectl apply -f deployment-rendered.yaml
+
+                        echo "=== Apply Service ==="
+                        kubectl apply -f k8s/service.yaml
+
+                        echo "=== Kubernetes Resources ==="
+                        kubectl get deployments,services,pods \
+                            -n jenkins-cicd
+
+                        rm -f deployment-rendered.yaml
                     '''
                 }
             }

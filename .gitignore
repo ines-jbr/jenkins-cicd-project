@@ -32,3 +32,6 @@ jenkins_home/
 # Temporary files
 *.log
 *.tmp
+
+
+deployment-rendered.yaml
