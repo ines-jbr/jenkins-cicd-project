@@ -80,3 +80,30 @@ kubectl port-forward.
 ### Validation
 
     kubectl apply --dry-run=client -f k8s/service.yaml
+
+## Application Health Monitoring
+
+The Deployment uses HTTP readiness and liveness probes
+to monitor the Flask application through /health on port 5000.
+
+### Readiness Probe
+
+- Initial delay: 3 seconds
+- Check interval: 5 seconds
+- Timeout: 2 seconds
+- Failure threshold: 3
+
+Unready Pods are excluded from normal Service traffic.
+
+### Liveness Probe
+
+- Initial delay: 10 seconds
+- Check interval: 10 seconds
+- Timeout: 2 seconds
+- Failure threshold: 3
+
+Repeated liveness failures trigger a container restart.
+
+Both probes reuse the application's existing health endpoint.
+A startup probe is not configured because the application
+has a short startup time.
