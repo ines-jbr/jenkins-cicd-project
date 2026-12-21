@@ -278,7 +278,7 @@ pipeline {
 
                             kubectl get deployment flask-app \
                                 -n jenkins-cicd \
-                                -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}' \
+                                -o jsonpath='{.metadata.annotations.deployment\\.kubernetes\.io/revision}' \
                                 > previous-revision.txt
 
                             echo "Previous revision: $(cat previous-revision.txt)"
