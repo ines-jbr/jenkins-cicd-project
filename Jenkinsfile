@@ -268,7 +268,13 @@ pipeline {
                         kubectl auth can-i create deployments -n jenkins-cicd
 
                         echo "=== Secret Access Permission ==="
-                        kubectl auth can-i get secrets -n jenkins-cicd
+                        RESULT=$(kubectl auth can-i get secrets -n jenkins-cicd) || true
+                        if [ "$RESULT" = "no" ]; then
+                            echo "Secret access correctly denied"
+                        else
+                            echo "Permission validation failed"
+                            exit 1
+                        fi
                     '''
                 }
             }
