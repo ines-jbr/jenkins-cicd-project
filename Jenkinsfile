@@ -252,6 +252,27 @@ pipeline {
                 }
             }
         }
+        stage('Kubernetes Access Validation') {
+            steps {
+                withCredentials([
+                    file(
+                        credentialsId: 'kubernetes-credentials',
+                        variable: 'KUBECONFIG'
+                    )
+                ]) {
+                    sh '''
+                        echo "=== Kubernetes Connection ==="
+                        kubectl get pods -n jenkins-cicd
+
+                        echo "=== Deployment Permission ==="
+                        kubectl auth can-i create deployments -n jenkins-cicd
+
+                        echo "=== Secret Access Permission ==="
+                        kubectl auth can-i get secrets -n jenkins-cicd
+                    '''
+                }
+            }
+        }
     }
 
     post {
