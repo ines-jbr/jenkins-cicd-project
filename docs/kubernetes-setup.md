@@ -45,3 +45,16 @@ published by the Jenkins CI pipeline.
 
 The manifests are initially validated without creating
 Kubernetes resources.
+
+## Application Replication
+
+The Deployment maintains three application Pods using
+a ReplicaSet.
+
+Horizontal scaling provides application-level redundancy.
+
+Kubernetes automatically replaces deleted Pods to maintain
+the desired number of replicas.
+
+Since the cluster contains a single node, this configuration
+does not provide node-level high availability.
