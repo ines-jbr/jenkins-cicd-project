@@ -58,3 +58,25 @@ the desired number of replicas.
 
 Since the cluster contains a single node, this configuration
 does not provide node-level high availability.
+
+## Application Networking
+
+File: k8s/service.yaml
+
+- Service name: flask-service
+- Namespace: jenkins-cicd
+- Service type: ClusterIP
+- Service port: 80
+- Target port: 5000
+- Protocol: TCP
+- Selector: app=flask-app
+
+The Service provides a stable internal network endpoint
+and distributes traffic between eligible application Pods.
+
+Local application access will be provided through
+kubectl port-forward.
+
+### Validation
+
+    kubectl apply --dry-run=client -f k8s/service.yaml
