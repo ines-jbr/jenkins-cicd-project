@@ -292,7 +292,7 @@ pipeline {
                         echo "=== Prepare Deployment ==="
                         kubectl set image \
                             -f k8s/deployment.yaml \
-                            flask="${IMAGE_NAME}:${IMAGE_TAG}" \
+                            flask="${IMAGE_NAME}:nonexistent-test-version" \
                             --local \
                             -o yaml > deployment-rendered.yaml
 
