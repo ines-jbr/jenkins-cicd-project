@@ -160,3 +160,47 @@ The Jenkins pipeline successfully verified:
 - ServiceAccount authentication.
 - Deployment permissions.
 - Denial of direct Secret access.
+
+## Automated Kubernetes Deployment
+
+Jenkins automatically deploys the Docker image generated
+and validated during the CI pipeline.
+
+The deployment manifest is dynamically updated with the
+image tag before being applied to Kubernetes.
+
+The application runs with three replicas and a ClusterIP
+Service.
+
+## Rollout Verification
+
+Jenkins uses kubectl rollout status to verify that all
+replicas are available.
+
+The rollout timeout is 120 seconds.
+
+## Automatic Rollback
+
+Before deployment, Jenkins records the current healthy
+Deployment revision.
+
+If rollout verification fails, Jenkins restores the
+previous working revision and verifies its availability.
+
+The pipeline is marked as failed even when rollback
+succeeds.
+
+### Rollback Test
+
+- Build: #46
+- Failure: nonexistent Docker image tag
+- Rollback target: revision 4
+- Restored image: build-45-5b8b7e5
+- Recovered replicas: 3/3
+- Rollback result: Successful
+- Pipeline result: FAILURE (expected)
+
+### Limitations
+
+Rollback restores the Deployment Pod template but does
+not restore Service changes or the last-applied annotation.
