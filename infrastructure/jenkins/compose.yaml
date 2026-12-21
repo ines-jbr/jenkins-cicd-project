@@ -41,6 +41,7 @@ services:
 
     networks:
       - jenkins-network
+      - minikube
 
 volumes:
   jenkins_home:
@@ -53,3 +54,7 @@ networks:
   jenkins-network:
     name: jenkins-network
     driver: bridge
+  
+  minikube:
+    name: minikube
+    external: true

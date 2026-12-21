@@ -107,3 +107,56 @@ Repeated liveness failures trigger a container restart.
 Both probes reuse the application's existing health endpoint.
 A startup probe is not configured because the application
 has a short startup time.
+
+## Jenkins Integration with Kubernetes
+
+### Network Connectivity
+
+The Jenkins agent is connected to two Docker networks:
+
+- jenkins-network: communication with the Jenkins controller.
+- minikube: communication with the Kubernetes API Server.
+
+The Minikube network is declared as an external network
+in the Jenkins Docker Compose configuration.
+
+### Authentication and Authorization
+
+Jenkins uses a dedicated ServiceAccount named
+jenkins-deployer in the jenkins-cicd namespace.
+
+RBAC manifests:
+
+- k8s/rbac/serviceaccount.yaml
+- k8s/rbac/role.yaml
+- k8s/rbac/rolebinding.yaml
+
+Jenkins can manage Deployments and Services and read
+Pods and ReplicaSets.
+
+Direct access to Kubernetes Secrets is not permitted
+by the configured Role.
+
+### Credentials
+
+A dedicated kubeconfig is stored in Jenkins as a Secret file.
+
+Credential ID: kubernetes-credentials
+
+The kubeconfig contains the API Server address,
+CA certificate and ServiceAccount token.
+
+The token has a requested lifetime of 24 hours
+and requires renewal after expiration.
+
+Credentials must never be committed to GitHub.
+
+### Validation
+
+The Jenkins pipeline successfully verified:
+
+- Kubernetes API connectivity.
+- TLS certificate verification.
+- ServiceAccount authentication.
+- Deployment permissions.
+- Denial of direct Secret access.
