@@ -291,6 +291,29 @@ pipeline {
                 }
             }
         }
+        stage('Verify Rollout') {
+            steps {
+                withCredentials([
+                    file(
+                        credentialsId: 'kubernetes-credentials',
+                        variable: 'KUBECONFIG'
+                    )
+                ]) {
+                    sh '''
+                        echo "=== Verify Deployment Rollout ==="
+
+                        kubectl rollout status deployment/flask-app \
+                            -n jenkins-cicd --timeout=120s
+
+                        echo "=== Deployment Status ==="
+                        kubectl get deployments -n jenkins-cicd
+
+                        echo "=== Pod Status ==="
+                        kubectl get pods -n jenkins-cicd -o wide
+                    '''
+                }
+            }
+        }
     }
 
     post {
