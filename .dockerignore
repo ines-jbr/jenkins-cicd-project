@@ -17,6 +17,7 @@ htmlcov/
 requirements-dev.txt
 pyproject.toml
 reports/
+previous-revision.txt
 
 # Infrastructure
 k8s/

@@ -266,6 +266,26 @@ pipeline {
                    sh '''
                         set -e
 
+                        echo "=== Save Previous Revision ==="
+
+                        rm -f previous-revision.txt
+
+                        if kubectl get deployment flask-app \
+                            -n jenkins-cicd --ignore-not-found -o name | grep -q .; then
+
+                            kubectl rollout status deployment/flask-app \
+                                -n jenkins-cicd --timeout=120s
+
+                            kubectl get deployment flask-app \
+                                -n jenkins-cicd \
+                                -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}' \
+                                > previous-revision.txt
+
+                            echo "Previous revision: $(cat previous-revision.txt)"
+                        else
+                            echo "First deployment: no previous revision available"
+                        fi
+
                         echo "=== Application Image ==="
                         echo "${IMAGE_NAME}:${IMAGE_TAG}"
 
@@ -300,16 +320,41 @@ pipeline {
                     )
                 ]) {
                     sh '''
+                        set -e
+
                         echo "=== Verify Deployment Rollout ==="
 
-                        kubectl rollout status deployment/flask-app \
-                            -n jenkins-cicd --timeout=120s
+                        if kubectl rollout status deployment/flask-app \
+                            -n jenkins-cicd --timeout=120s; then
 
-                        echo "=== Deployment Status ==="
-                        kubectl get deployments -n jenkins-cicd
+                            echo "Deployment successful"
 
-                        echo "=== Pod Status ==="
-                        kubectl get pods -n jenkins-cicd -o wide
+                        else
+                            echo "Deployment verification failed"
+
+                            if [ -s previous-revision.txt ]; then
+
+                                PREVIOUS_REVISION=$(cat previous-revision.txt)
+
+                                echo "Rolling back to revision ${PREVIOUS_REVISION}"
+
+                                kubectl rollout undo deployment/flask-app \
+                                    -n jenkins-cicd \
+                                    --to-revision="${PREVIOUS_REVISION}"
+
+                                kubectl rollout status deployment/flask-app \
+                                    -n jenkins-cicd --timeout=120s
+
+                                echo "Rollback successful"
+
+                            else
+                                echo "No previous working revision available"
+                            fi
+
+                            exit 1
+                        fi
+
+                        kubectl get deployments,pods -n jenkins-cicd
                     '''
                 }
             }
